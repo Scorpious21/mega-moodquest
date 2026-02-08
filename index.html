@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega MoodQuest | Track Your Journey</title>
+    <meta name="description" content="A privacy-first, offline-first mood tracking app with gamification.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Auth Overlay -->
+        <div id="auth-overlay" class="overlay hidden">
+            <div class="auth-container">
+                <h1>Mega MoodQuest</h1>
+                <p id="auth-message">Enter your PIN to unlock</p>
+                <div class="pin-input-container">
+                    <input type="password" id="pin-input" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="****">
+                </div>
+                <div id="auth-actions">
+                    <button id="auth-submit">Unlock</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App Content -->
+        <header>
+            <div class="header-content">
+                <h1>Mega MoodQuest</h1>
+                <div class="user-stats">
+                    <span id="user-level">Lvl 1</span>
+                    <div class="xp-bar-container">
+                        <div id="xp-bar-fill" style="width: 0%"></div>
+                    </div>
+                    <span id="user-streak">🔥 0</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <nav class="tab-nav">
+                <button class="tab-btn active" data-tab="track">Track</button>
+                <button class="tab-btn" data-tab="stats">Stats</button>
+                <button class="tab-btn" data-tab="quest">Quest</button>
+                <button class="tab-btn" data-tab="settings">Settings</button>
+            </nav>
+
+            <section id="track-tab" class="tab-content">
+                <div class="card">
+                    <h2>How are you feeling today?</h2>
+                    <div class="mood-selector">
+                        <button class="mood-btn" data-mood="1" title="Awful">😢</button>
+                        <button class="mood-btn" data-mood="2" title="Bad">☹️</button>
+                        <button class="mood-btn" data-mood="3" title="Okay">😐</button>
+                        <button class="mood-btn" data-mood="4" title="Good">🙂</button>
+                        <button class="mood-btn" data-mood="5" title="Great">🤩</button>
+                    </div>
+                    <textarea id="mood-note" placeholder="Add an optional note..."></textarea>
+                    <button id="save-mood">Log Mood</button>
+                </div>
+                <div id="recent-entries" class="recent-entries">
+                    <h3>Recent Entries</h3>
+                    <div id="entries-list"></div>
+                </div>
+            </section>
+
+            <section id="stats-tab" class="tab-content hidden">
+                <div class="card">
+                    <h2>Mood Analytics</h2>
+                    <div class="chart-controls">
+                        <button class="chart-range-btn active" data-range="7">7 Days</button>
+                        <button class="chart-range-btn" data-range="30">30 Days</button>
+                    </div>
+                    <canvas id="moodChart"></canvas>
+                </div>
+                <div class="card">
+                    <h2>Summary</h2>
+                    <div id="stats-summary"></div>
+                </div>
+            </section>
+
+            <section id="quest-tab" class="tab-content hidden">
+                <div class="card">
+                    <h2>Your Achievements</h2>
+                    <div id="badges-container" class="badges-grid"></div>
+                </div>
+                <div class="card">
+                    <h2>Active Missions</h2>
+                    <div id="missions-container"></div>
+                </div>
+            </section>
+
+            <section id="settings-tab" class="tab-content hidden">
+                <div class="card">
+                    <h2>Security</h2>
+                    <button id="setup-pin">Setup/Change PIN</button>
+                    <button id="remove-pin" class="danger">Remove PIN</button>
+                </div>
+                <div class="card">
+                    <h2>Data Management</h2>
+                    <button id="export-data">Export Data (JSON)</button>
+                    <input type="file" id="import-data-input" style="display: none;" accept=".json">
+                    <button id="import-data">Import Data</button>
+                </div>
+                <div class="card">
+                    <h2>About</h2>
+                    <p>Mega MoodQuest v1.0.0</p>
+                    <p>Privacy-first mood tracking.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Mega MoodQuest</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="idb.js"></script>
+    <script src="auth.js"></script>
+    <script src="gamification.js"></script>
+    <script src="chart-utils.js"></script>
+    <script src="export-utils.js"></script>
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js');
+            });
+        }
+    </script>
+</body>
+</html>
